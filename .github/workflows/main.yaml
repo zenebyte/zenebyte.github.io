@@ -48,28 +48,7 @@ jobs:
           mkdir -p _site/lumis
           cp -r src/lumis/docs/dist/. _site/lumis/
 
-      # --- Project B: unocss-presets (private) ---
-      - name: Checkout unocss-presets
-        uses: actions/checkout@v4
-        with:
-          repository: zenebyte/unocss-presets
-          token: ${{ secrets.PRIVATE_REPO_PAT }}
-          path: src/unocss-presets
-
-      - name: Build unocss-presets docs
-        run: |
-          cd src/unocss-presets/docs
-          yarn
-          yarn build
-
-      - name: Collect unocss-presets into site
-        run: |
-          mkdir -p _site/unocss-presets
-          cp -r src/unocss-presets/docs/dist/. _site/unocss-presets/
-
-      
-
-      # --- Project C: keel (private) ---
+      # --- Project B: keel (private) ---
       - name: Checkout Keel
         uses: actions/checkout@v4
         with:
@@ -89,7 +68,7 @@ jobs:
           cp -r src/keel/docs/dist/. _site/keel/    
       
 
-      # --- Project D: Loom (private) ---
+      # --- Project C: Loom (private) ---
       - name: Checkout Loom
         uses: actions/checkout@v4
         with:
@@ -107,6 +86,44 @@ jobs:
         run: |
           mkdir -p _site/loom
           cp -r src/loom/docs/dist/. _site/loom/ 
+
+      # --- Project D: Weft (private) ---
+      - name: Checkout Weft
+        uses: actions/checkout@v4
+        with:
+          repository: zenebyte/weft
+          token: ${{ secrets.PRIVATE_REPO_PAT }}
+          path: src/weft
+
+      - name: Build weft docs
+        run: |
+          cd src/weft/docs
+          yarn
+          yarn build
+
+      - name: Collect weft into site
+        run: |
+          mkdir -p _site/weft
+          cp -r src/weft/docs/dist/. _site/weft/
+
+      # --- Project E: unocss-presets (private) — last; to be removed (loom replaces it) ---
+      - name: Checkout unocss-presets
+        uses: actions/checkout@v4
+        with:
+          repository: zenebyte/unocss-presets
+          token: ${{ secrets.PRIVATE_REPO_PAT }}
+          path: src/unocss-presets
+
+      - name: Build unocss-presets docs
+        run: |
+          cd src/unocss-presets/docs
+          yarn
+          yarn build
+
+      - name: Collect unocss-presets into site
+        run: |
+          mkdir -p _site/unocss-presets
+          cp -r src/unocss-presets/docs/dist/. _site/unocss-presets/
 
       # Root site content (README, landing page, etc.) — excludes build dirs and metadata
       - name: Collect root content into site
