@@ -18,19 +18,41 @@
         .catch(function () { document.documentElement.style.visibility = ''; });
     })();
   </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@zenebyte/weft-styles@0.1/dist/css/weft.fonts.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@zenebyte/weft-styles@0.1/dist/css/weft.styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@zenebyte/weft-styles@0.1/dist/css/weft.patterns.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@zenebyte/weft-styles@0.1/dist/css/weft.templates.css" />
   <style>
-    :root { color-scheme: light dark; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; }
-    main { max-width: 32rem; text-align: center; }
-    h1 { margin: 0 0 .5rem; font-size: 1.75rem; }
-    p { margin: 0 0 1.5rem; opacity: .75; }
+    body { margin: 0; background: var(--color-bg-surface); }
+    a { color: var(--color-text-link); }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Page not found</h1>
-    <p>There's nothing at this address.</p>
-    <a href="/">Go to zenebyte.github.io</a>
+<div class="weft-error-page">
+  <header class="weft-site-header">
+    <a class="weft-site-header__brand" href="/">zenebyte</a>
+  </header>
+
+  <main class="weft-error-page__main">
+    <div class="weft-empty-state">
+      <p class="weft-empty-state__code" aria-hidden="true">404</p>
+      <h1 class="weft-empty-state__title">Page not found</h1>
+      <p class="weft-empty-state__text">There is nothing at this address. It may have moved, or the link has a typo.</p>
+      <div class="weft-empty-state__actions">
+        <a href="/">Go to the home page</a>
+      </div>
+    </div>
   </main>
+
+  <footer class="weft-site-footer">
+    <a class="weft-site-footer__brand" href="/">zenebyte</a>
+    <ul class="weft-site-footer__links">
+      <li><a href="/lumis/">Lumis</a></li>
+      <li><a href="/keel/">Keel</a></li>
+      <li><a href="/loom/">Loom</a></li>
+      <li><a href="/weft/">Weft</a></li>
+    </ul>
+  </footer>
+</div>
 </body>
 </html>

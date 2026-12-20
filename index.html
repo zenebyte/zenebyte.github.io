@@ -5,169 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>zenebyte — open source libraries</title>
   <meta name="description" content="Open source libraries by zenebyte: Lumis headless Web Components, the Weft design system, Loom utility classes and the Keel build tool. Each one works on its own." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@zenebyte/weft-styles@0.1/dist/css/weft.fonts.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@zenebyte/weft-styles@0.1/dist/css/weft.styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@zenebyte/weft-styles@0.1/dist/css/weft.patterns.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@zenebyte/weft-styles@0.1/dist/css/weft.templates.css" />
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #07080c;
-      --fg: #e7eaf0;
-      --muted: #8b93a7;
-      --line: rgba(255, 255, 255, .08);
-      --accent: #6ea8fe;
-      --accent-2: #b78cff;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--fg);
-      background: var(--bg);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background:
-        radial-gradient(60rem 60rem at 15% -10%, rgba(110, 168, 254, .16), transparent 60%),
-        radial-gradient(50rem 50rem at 110% 10%, rgba(183, 140, 255, .14), transparent 55%),
-        radial-gradient(40rem 40rem at 50% 120%, rgba(110, 168, 254, .10), transparent 60%);
-    }
-    .shell { max-width: 1040px; margin: 0 auto; padding: clamp(2rem, 6vw, 5rem) 1.5rem; }
-
-    header.hero { text-align: center; margin-bottom: clamp(3rem, 8vw, 5rem); }
-    .badge {
-      display: inline-flex; align-items: center; gap: .5rem;
-      font-size: .8rem; letter-spacing: .02em; color: var(--muted);
-      border: 1px solid var(--line); border-radius: 999px;
-      padding: .4rem .9rem; margin-bottom: 1.75rem;
-      background: rgba(255, 255, 255, .03);
-    }
-    .badge .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-    h1 {
-      font-size: clamp(2.5rem, 7vw, 4.25rem);
-      line-height: 1.05; margin: 0 0 1rem; font-weight: 800; letter-spacing: -.03em;
-      background: linear-gradient(135deg, #fff 30%, var(--accent) 75%, var(--accent-2));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .hero p { max-width: 36rem; margin: 0 auto; color: var(--muted); font-size: clamp(1rem, 2.5vw, 1.2rem); }
-
-    .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(2, 1fr); }
-    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
-    a.card {
-      position: relative; display: flex; flex-direction: column;
-      text-decoration: none; color: inherit;
-      border: 1px solid var(--line); border-radius: 20px;
-      padding: 2rem; overflow: hidden;
-      background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015));
-      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
-    }
-    a.card::after {
-      content: ""; position: absolute; inset: 0; border-radius: 20px; padding: 1px;
-      background: linear-gradient(135deg, transparent, transparent);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor; mask-composite: exclude;
-      opacity: 0; transition: opacity .25s ease; pointer-events: none;
-    }
-    a.card:hover {
-      transform: translateY(-6px);
-      border-color: transparent;
-      box-shadow: 0 24px 60px -24px rgba(110, 168, 254, .55);
-    }
-    a.card:hover::after { opacity: 1; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
-
-    .card .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; color: var(--accent); margin-bottom: .65rem; }
-    .card h2 { margin: 0 0 .65rem; font-size: 1.4rem; font-weight: 700; letter-spacing: -.01em; }
-    .card p { margin: 0 0 1.5rem; color: var(--muted); font-size: .96rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.75rem; }
-    .tag {
-      font-size: .74rem; color: #c7cede; border: 1px solid var(--line);
-      border-radius: 999px; padding: .28rem .65rem; background: rgba(255, 255, 255, .03);
-    }
-    .card .cta { margin-top: auto; display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; font-size: .95rem; color: var(--fg); }
-    .card .cta .arrow { transition: transform .25s ease; }
-    a.card:hover .cta .arrow { transform: translateX(4px); }
-
-    footer { text-align: center; margin-top: clamp(3rem, 8vw, 5rem); color: var(--muted); font-size: .85rem; }
-    footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
-    footer a:hover { color: var(--fg); }
+    /* Laid out with Weft's Landing template, loaded from npm via jsDelivr; only what the template leaves to the page. */
+    body { margin: 0; background: var(--color-bg-surface); }
+    a { color: var(--color-text-link); }
+    /* The descriptions are long, so two columns read better than four. */
+    .weft-feature-grid { --layout-measure-tile: 26rem; }
   </style>
 </head>
 <body>
-  <main class="shell">
-    <header class="hero">
-      <span class="badge"><span class="dot"></span> Open source · MIT</span>
-      <h1>zenebyte</h1>
-      <p>A small set of focused, production-ready libraries: headless Web Components, a design system, utility classes and a build tool. Use any one on its own, or pair them.</p>
-    </header>
+<div class="weft-landing">
+  <header class="weft-site-header">
+    <a class="weft-site-header__brand" href="/">zenebyte</a>
+    <span class="weft-site-header__tagline">open source · MIT</span>
+    <nav class="weft-site-header__links" aria-label="Libraries">
+      <a class="weft-site-header__link" href="/lumis/">Lumis</a>
+      <a class="weft-site-header__link" href="/keel/">Keel</a>
+      <a class="weft-site-header__link" href="/loom/">Loom</a>
+      <a class="weft-site-header__link" href="/weft/">Weft</a>
+    </nav>
+  </header>
 
-    <section class="grid">
-      <a class="card" href="/lumis/">
-        <div class="eyebrow">@zenebyte/lumis</div>
-        <h2>Framework-agnostic Web Components</h2>
-        <p>An unstyled component library built with Lit. Every component is a standard Custom Element — usable in React, Vue, Svelte, Angular, or plain HTML without modification. Ships zero visual styles; bring your own via class attributes or <code>::part()</code> selectors.</p>
-        <div class="tags">
-          <span class="tag">Lit</span>
-          <span class="tag">Custom Elements</span>
-          <span class="tag">Unstyled</span>
-          <span class="tag">::part()</span>
-          <span class="tag">Any framework</span>
-        </div>
-        <span class="cta">View documentation <span class="arrow">→</span></span>
-      </a>
-
-      <a class="card" href="/keel/">
-        <div class="eyebrow">@zenebyte/keel</div>
-        <h2>Production apps & libraries from one config</h2>
-        <p>Keel builds production apps and publishable libraries from a single, opaque config. Every major framework, SSR, code-splitting, and instant HMR — with output that never leaks its internals.</p>
-        <div class="tags">
-          <span class="tag">Zero-config</span>
-          <span class="tag">Any framework</span>
-          <span class="tag">SSR</span>
-          <span class="tag">Code-splitting</span>
-          <span class="tag">HMR</span>
-        </div>
-        <span class="cta">View documentation <span class="arrow">→</span></span>
-      </a>
-
-      <a class="card" href="/loom/">
-        <div class="eyebrow">@zenebyte/loom</div>
-        <h2>Tailwind & Bootstrap, woven together</h2>
-        <p>One install. Write Tailwind or Bootstrap utility classes, or both — Loom detects the utilities you use, generates the right CSS, and injects it automatically. There's no config to write and no build step to wire up: drop it in and it figures out which framework's classes are in play, deduplicates overlapping styles, and ships only what your markup actually references.</p>
-        <div class="tags">
-          <span class="tag">Tailwind</span>
-          <span class="tag">Bootstrap</span>
-          <span class="tag">Auto-detect</span>
-          <span class="tag">Zero-config</span>
-          <span class="tag">On-demand CSS</span>
-        </div>
-        <span class="cta">View documentation <span class="arrow">→</span></span>
-      </a>
-      <a class="card" href="/weft/">
-        <div class="eyebrow">@zenebyte/weft-styles</div>
-        <h2>A code-first design system</h2>
-        <p>Weft turns DTCG design tokens into CSS, JS and JSON for light and dark themes, and skins every Lumis component with them through CSS custom properties and <code>::part()</code>. Load one stylesheet and the whole component set takes on the system's look. The tokens work in any stack on their own, and there's an icon set and an MCP server for AI agents.</p>
-        <div class="tags">
-          <span class="tag">Design tokens</span>
-          <span class="tag">DTCG</span>
-          <span class="tag">Lumis skins</span>
-          <span class="tag">Light &amp; dark</span>
-          <span class="tag">Icons</span>
-        </div>
-        <span class="cta">View documentation <span class="arrow">→</span></span>
-      </a>
-
+  <main id="main" class="weft-landing__main">
+    <section class="weft-hero weft-hero--center" aria-labelledby="hero-title">
+      <div class="weft-hero__copy">
+        <h1 id="hero-title" class="weft-hero__title">zenebyte <span class="weft-hero__title-quiet">Open source libraries.</span></h1>
+        <p class="weft-hero__lead">A small set of focused, production-ready libraries: headless Web Components, a design system, utility classes and a build tool. Use any one on its own, or pair them.</p>
+      </div>
     </section>
 
-    <footer>
-      © <span id="y"></span> zenebyte · Built with care on
-      <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>
-    </footer>
+    <section class="weft-section weft-section--ruled" aria-labelledby="libs-title">
+      <div class="weft-section__head">
+        <h2 id="libs-title" class="weft-section__title">The libraries.</h2>
+        <p class="weft-section__lead">Each one is complete on its own.</p>
+      </div>
+      <div class="weft-section__body">
+        <ul class="weft-feature-grid weft-feature-grid--bordered">
+          <li class="weft-feature-grid__item">
+            <h3 class="weft-feature-grid__title">Lumis: framework-agnostic Web Components</h3>
+            <p class="weft-feature-grid__text">An unstyled component library built with Lit. Every component is a standard Custom Element — usable in React, Vue, Svelte, Angular, or plain HTML without modification. Ships zero visual styles; bring your own via class attributes or <code>::part()</code> selectors.</p>
+            <span class="weft-feature-grid__meta">Lit · Custom Elements · Unstyled · ::part() · Any framework</span>
+            <code class="weft-feature-grid__code">@zenebyte/lumis</code>
+            <a class="weft-feature-grid__link" href="/lumis/">View documentation <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="weft-feature-grid__item">
+            <h3 class="weft-feature-grid__title">Keel: production apps &amp; libraries from one config</h3>
+            <p class="weft-feature-grid__text">Keel builds production apps and publishable libraries from a single, opaque config. Every major framework, SSR, code-splitting, and instant HMR — with output that never leaks its internals.</p>
+            <span class="weft-feature-grid__meta">Zero-config · Any framework · SSR · Code-splitting · HMR</span>
+            <code class="weft-feature-grid__code">@zenebyte/keel</code>
+            <a class="weft-feature-grid__link" href="/keel/">View documentation <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="weft-feature-grid__item">
+            <h3 class="weft-feature-grid__title">Loom: Tailwind &amp; Bootstrap, woven together</h3>
+            <p class="weft-feature-grid__text">One install. Write Tailwind or Bootstrap utility classes, or both — Loom detects the utilities you use, generates the right CSS, and injects it automatically. There's no config to write and no build step to wire up: drop it in and it figures out which framework's classes are in play, deduplicates overlapping styles, and ships only what your markup actually references.</p>
+            <span class="weft-feature-grid__meta">Tailwind · Bootstrap · Auto-detect · Zero-config · On-demand CSS</span>
+            <code class="weft-feature-grid__code">@zenebyte/loom</code>
+            <a class="weft-feature-grid__link" href="/loom/">View documentation <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="weft-feature-grid__item">
+            <h3 class="weft-feature-grid__title">Weft: a code-first design system</h3>
+            <p class="weft-feature-grid__text">Weft turns DTCG design tokens into CSS, JS and JSON for light and dark themes, and skins every Lumis component with them through CSS custom properties and <code>::part()</code>. Load one stylesheet and the whole component set takes on the system's look. The tokens work in any stack on their own, and there's an icon set and an MCP server for AI agents.</p>
+            <span class="weft-feature-grid__meta">Design tokens · DTCG · Lumis skins · Light &amp; dark · Icons</span>
+            <code class="weft-feature-grid__code">@zenebyte/weft-styles</code>
+            <a class="weft-feature-grid__link" href="/weft/">View documentation <span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+
+  <footer class="weft-site-footer">
+    <a class="weft-site-footer__brand" href="/">zenebyte</a>
+    <ul class="weft-site-footer__links">
+      <li><a href="/lumis/">Lumis</a></li>
+      <li><a href="/keel/">Keel</a></li>
+      <li><a href="/loom/">Loom</a></li>
+      <li><a href="/weft/">Weft</a></li>
+    </ul>
+    <p class="weft-site-footer__meta">© <span id="y">2026</span> zenebyte · Hosted on <a href="https://pages.github.com/" rel="noopener">GitHub Pages</a></p>
+  </footer>
+</div>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
