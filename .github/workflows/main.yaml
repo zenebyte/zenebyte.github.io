@@ -22,16 +22,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout site root (public)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: lts/*
 
       # --- Project A: lumis (private) ---
       - name: Checkout lumis
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: zenebyte/lumis
           token: ${{ secrets.PRIVATE_REPO_PAT }}
@@ -50,7 +50,7 @@ jobs:
 
       # --- Project B: keel (private) ---
       - name: Checkout Keel
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: zenebyte/keel
           token: ${{ secrets.PRIVATE_REPO_PAT }}
@@ -70,7 +70,7 @@ jobs:
 
       # --- Project C: Loom (private) ---
       - name: Checkout Loom
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: zenebyte/loom
           token: ${{ secrets.PRIVATE_REPO_PAT }}
@@ -89,7 +89,7 @@ jobs:
 
       # --- Project D: Weft (private) ---
       - name: Checkout Weft
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: zenebyte/weft
           token: ${{ secrets.PRIVATE_REPO_PAT }}
@@ -106,35 +106,16 @@ jobs:
           mkdir -p _site/weft
           cp -r src/weft/docs/dist/. _site/weft/
 
-      # --- Project E: unocss-presets (private) — last; to be removed (loom replaces it) ---
-      - name: Checkout unocss-presets
-        uses: actions/checkout@v4
-        with:
-          repository: zenebyte/unocss-presets
-          token: ${{ secrets.PRIVATE_REPO_PAT }}
-          path: src/unocss-presets
-
-      - name: Build unocss-presets docs
-        run: |
-          cd src/unocss-presets/docs
-          yarn
-          yarn build
-
-      - name: Collect unocss-presets into site
-        run: |
-          mkdir -p _site/unocss-presets
-          cp -r src/unocss-presets/docs/dist/. _site/unocss-presets/
-
       # Root site content (README, landing page, etc.) — excludes build dirs and metadata
       - name: Collect root content into site
         run: |
           rsync -a --exclude='.git' --exclude='.github' --exclude='src' --exclude='_site' ./ _site/
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
