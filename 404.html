@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found · zenebyte</title>
+  <script>
+    // GitHub Pages serves this file for any path it has no file for. The docs sites are single-page
+    // apps whose pages exist only in the browser, so a direct link or refresh lands here: load that
+    // site's app in place, at the same URL, and let its router render the page (or its own not-found).
+    (function () {
+      var site = location.pathname.split('/')[1];
+      if (['weft', 'lumis', 'keel', 'loom'].indexOf(site) < 0) return;
+      document.documentElement.style.visibility = 'hidden';
+      fetch('/' + site + '/index.html', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (html) { document.open(); document.write(html); document.close(); })
+        .catch(function () { document.documentElement.style.visibility = ''; });
+    })();
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; }
+    main { max-width: 32rem; text-align: center; }
+    h1 { margin: 0 0 .5rem; font-size: 1.75rem; }
+    p { margin: 0 0 1.5rem; opacity: .75; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Page not found</h1>
+    <p>There's nothing at this address.</p>
+    <a href="/">Go to zenebyte.github.io</a>
+  </main>
+</body>
+</html>
