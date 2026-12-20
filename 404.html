@@ -10,22 +10,24 @@
     // site's app in place, at the same URL, and let its router render the page (or its own not-found).
     (function () {
       var site = location.pathname.split('/')[1];
-      if (['weft', 'lumis', 'keel', 'loom'].indexOf(site) < 0) return;
+      if (['weft', 'lumis', 'keel', 'loom'].indexOf(site) < 0) return showOwnPage();
       document.documentElement.style.visibility = 'hidden';
       fetch('/' + site + '/index.html', { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
         .then(function (html) { document.open(); document.write(html); document.close(); })
-        .catch(function () { document.documentElement.style.visibility = ''; });
+        .catch(function () { showOwnPage(); document.documentElement.style.visibility = ''; });
+
+      // This page's own styles, loaded only when it shows itself, so a docs deep link doesn't download them for nothing.
+      function showOwnPage() {
+        ['fonts', 'styles', 'patterns', 'templates'].forEach(function (name) {
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = 'https://cdn.jsdelivr.net/npm/@zenebyte/weft-styles@0.1/dist/css/weft.' + name + '.css';
+          document.head.appendChild(link);
+        });
+      }
     })();
   </script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@zenebyte/weft-styles@0.1/dist/css/weft.fonts.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@zenebyte/weft-styles@0.1/dist/css/weft.styles.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@zenebyte/weft-styles@0.1/dist/css/weft.patterns.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@zenebyte/weft-styles@0.1/dist/css/weft.templates.css" />
-  <style>
-    body { margin: 0; background: var(--color-bg-surface); }
-    a { color: var(--color-text-link); }
-  </style>
 </head>
 <body>
 <div class="weft-error-page">
