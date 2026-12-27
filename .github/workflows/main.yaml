@@ -106,6 +106,25 @@ jobs:
           mkdir -p _site/weft
           cp -r src/weft/docs/dist/. _site/weft/
 
+      # --- Project E: zecode (private) ---
+      - name: Checkout zecode
+        uses: actions/checkout@v7
+        with:
+          repository: zenebyte/zecode
+          token: ${{ secrets.PRIVATE_REPO_PAT }}
+          path: src/zecode
+
+      - name: Build zecode docs
+        run: |
+          cd src/zecode/docs
+          yarn
+          yarn build
+
+      - name: Collect zecode into site
+        run: |
+          mkdir -p _site/zecode
+          cp -r src/zecode/docs/dist/. _site/zecode/
+
       # Root site content (README, landing page, etc.) — excludes build dirs and metadata
       - name: Collect root content into site
         run: |
